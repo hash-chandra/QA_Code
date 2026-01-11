@@ -1,0 +1,272 @@
+TC_01: Valid Login
+Priority:        High
+Scenario:        Verify user can login with valid credentials
+Pre-conditions:  User is on Sauce Demo login page (https://www.saucedemo.com/)
+Test Data:       Username: "standard_user", Password: "secret_sauce"
+
+Test Steps:
+1. Navigate to https://www.saucedemo.com/
+2. Enter username "standard_user" in the username field
+3. Enter password "secret_sauce" in the password field
+4. Click the Login button
+
+Expected Result:
+- User is redirected to Products page
+- "Products" header is visible at top of page
+- URL changes to /inventory.html
+
+Actual Result:  
+Status:         
+ 
+TC_02: Invalid Login
+Priority:        High
+Scenario:        Verify error message for wrong credentials
+Pre-conditions:  User is on login page
+Test Data:       Username: "invalid_user", Password: "wrongpass123"
+
+Test Steps:
+1. Navigate to login page
+2. Enter invalid username "invalid_user"
+3. Enter invalid password "wrongpass123"
+4. Click Login button
+
+Expected Result:
+- Error message displays: "Epic sadface: Username and password do not match any user in this service"
+- User remains on login page
+- Login button is still enabled
+
+ Actual Result:  
+Status:    
+ 
+
+TC_03: Empty Credentials Validation
+Priority:        High
+Scenario:        Check validation for empty username/password fields
+Pre-conditions:  User on login page
+Test Data:       Empty fields / Username: "standard_user" with empty password
+
+Test Steps:
+1. Leave both username and password fields empty
+2. Click Login button
+3. Observe error message
+4. Enter username "standard_user" but leave password blank
+5. Click Login button again
+
+Expected Result:
+- Step 2: Error "Epic sadface: Username is required" should appear
+- Step 5: Error "Epic sadface: Password is required" displays
+- No login occurs in either case
+
+Actual Result:  
+Status:    
+ 
+
+TC_04: Products Page Load
+Priority:        High
+Scenario:        Products page displays correctly after login
+Pre-conditions:  User logged in as "standard_user"
+Test Data:       Valid login credentials
+
+Test Steps:
+1. Complete login process
+2. Observe Products page load
+3. Count number of products displayed
+4. Verify each product card elements
+
+Expected Result:
+- 6 products displayed in grid layout
+- Each product shows: image, name, description, price ($XX.XX format), "Add to cart" button
+- Products: Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie, Red T-Shirt
+
+Actual Result:  
+Status:    
+
+TC_05: Product Sorting
+Priority:        Medium
+Scenario:        Verify sorting options work correctly
+Pre-conditions:  User on Products page, logged in
+Test Data:       N/A
+
+Test Steps:
+1. Locate sorting dropdown  
+2. Select "Price (low to high)" option
+3. Observe product reordering
+4. Select "Name (Z to A)" option
+5. Check first product displayed
+
+Expected Result:
+- Step 3: Products reorder with cheapest first ($7.99 - Sauce Labs Onesie)
+- Step 5: "Test.allTheThings() T-Shirt " appears first
+- Sorting dropdown has 4 options total
+
+Actual Result:  
+Status:    
+
+TC_06: Add to Cart
+Priority:        Critical
+Scenario:        Add single and multiple items to cart
+Pre-conditions:  User logged in and on Products page, cart is empty
+Test Data:       Products: "Sauce Labs Backpack", "Sauce Labs Bike Light"
+
+Test Steps:
+1. Click "Add to cart" button on "Sauce Labs Backpack"
+2. Observe button text change
+3. Check cart badge in top right
+4. Click "Add to cart" on "Sauce Labs Bike Light"
+5. Check updated cart badge
+
+Expected Result:
+- Step 2: Button text changes from "Add to cart" to "Remove"
+- Step 3: Cart badge shows "1"  
+- Step 5: Cart badge updates to "2"
+- Badge color remains red
+
+Actual Result:  
+Status:    
+ 
+
+TC_07: View Cart
+Priority:        High
+Scenario:        Cart page shows added items correctly
+Pre-conditions:  User added "Sauce Labs Backpack" ($29.99) to cart
+Test Data:       Product: Sauce Labs Backpack, Price: $29.99
+
+Test Steps:
+1. Click shopping cart icon (top right)
+2. Wait for Cart page to load
+3. Verify URL
+4. Check product listing details
+5. Verify buttons present
+
+Expected Result:
+- Cart page loads with URL "/cart.html"
+- Backpack listed with: QTY: 1 , item name, description, Price $29.99, Remove button
+- "Continue Shopping" button present
+- "Checkout" button present
+
+Actual Result:  
+Status:    
+ 
+
+TC_08: Remove from Cart
+Priority:        High
+Scenario:        Remove items from cart (single and last item)
+Pre-conditions:  Cart has 2 items 
+Test Data:       Products in cart: Backpack ($29.99), Bike Light ($9.99)
+
+Test Steps:
+1. Click "Remove" button on Backpack item
+2. Observe cart update
+3. Check cart badge count
+4. Click "Remove" on remaining Bike Light
+5. Check cart badge and cart display
+
+Expected Result:
+- Step 2: Backpack disappears immediately, Bike Light remains
+- Step 3: Cart badge decreases from "2" to "1"
+- Step 5: Cart is empty, cart badge disappears completely, "Your Cart" shows no items
+
+Actual Result:  
+Status:    
+ 
+
+TC_09: Start Checkout
+Priority:        Critical
+Scenario:        Navigate to checkout from cart
+Pre-conditions:  User has 1+ items in cart
+Test Data:       At least one product in cart
+
+Test Steps:
+1. Navigate to Cart page
+2. Click "Checkout" button
+3. Verify redirect and form fields
+
+Expected Result:
+- Redirected to "/checkout-step-one.html"
+- Form displays fields: First Name, Last Name, Zip/Postal Code (all required)
+- "Cancel" and "Continue" buttons present
+
+Actual Result:  
+Status:    
+ 
+
+TC_10: Checkout Form Validation
+Priority:        High
+Scenario:        Validate all mandatory checkout fields
+Pre-conditions:  User on checkout step 1 
+Test Data:       First Name: "John", Last Name: "Doe", Postal Code: "12345"
+
+Test Steps:
+1. Click Continue with completely empty form
+2. Enter only First Name "John", click Continue
+3. Enter First + Last name, leave Postal Code empty, click Continue
+4. Fill all fields correctly and continue
+
+Expected Result:
+- Step 1: Error "Error: First Name is required" shows
+- Step 2: Error "Error: Last Name is required" shows
+- Step 3: Error "Error: Postal Code is required" shows
+- Step 4: Proceeds to Overview page
+
+Actual Result:  
+Status:    
+
+TC_11: Complete Order
+Priority:        Critical
+Scenario:        Full checkout flow completion
+Pre-conditions:  User has items in cart and completed checkout info form
+Test Data:       Name: John Doe, Zip: 12345, Cart: 2 items ($29.99 + $15.99)
+
+Test Steps:
+1. Enter checkout info: John / Doe / 12345
+2. Click Continue to reach Overview page 
+3. Verify order summary details
+4. Click "Finish" button
+5. Verify order confirmation
+
+Expected Result:
+- Step 3: Overview shows items, prices, Payment info  , Shipping  , Item total, Tax, Total
+- Step 5: Lands on "/checkout-complete.html", "Thank you for your order!" heading, checkmark icon, "Back Home" button
+- Cart badge disappears  
+
+Actual Result:  
+Status:    
+ 
+
+TC_12: Logout
+Priority:        Medium
+Scenario:        User logs out via hamburger menu
+Pre-conditions:  User is logged in on any page
+Test Data:       N/A
+
+Test Steps:
+1. Click hamburger menu icon 
+2. Click "Logout" option from menu
+
+Expected Result:
+- Sidebar opens showing menu options
+- After clicking Logout: redirected to login page
+- Login form displayed
+
+Actual Result:  
+Status:    
+ 
+
+TC_13: Session Security
+Priority:        High
+Scenario:        Verify session ends after logout & direct URL access blocked
+Pre-conditions:  User logged out OR not logged in
+Test Data:       Protected URLs: /inventory.html, /cart.html, /checkout-step-one.html
+
+Test Steps:
+1. Logout from Products page
+2. Press browser Back button
+3. Try accessing /inventory.html directly (without login)
+
+
+Expected Result:
+- Step 2: Error "You can only access '/inventory.html' when logged in"
+
+Actual Result:  
+Status:    
+ 

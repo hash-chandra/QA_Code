@@ -1,0 +1,18 @@
+{
+  "name": "playwright-demo-assessment",
+  "version": "1.0.0",
+  "description": "QA assessment for Chandra",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:head": "playwright test--headed",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "chandrashekharchanagonda",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.6"
+  }
+}

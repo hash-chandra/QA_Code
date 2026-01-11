@@ -1,0 +1,93 @@
+QA Automation Test Strategy
+
+1. Objective
+This document covers the overall test strategy for validating the Sauce Demo web application.
+The objective is to ensure core user workflows function correctly across supported browsers,
+platforms, automation strategy and execution
+
+2. Application Overview
+Sauce Demo is a public e-commerce demo application that simulates a complete shopping
+experience. It includes login, product browsing, cart management and checkout features, making it
+suitable for functional and compatibility testing.
+
+3. Types of Testing Covered
+- Functional Testing (UI-based validation)
+- Regression Testing (ensure changes do not break existing functionality)
+- Smoke Testing (basic sanity checks on build availability)
+- Compatibility Testing (cross-browser and platform validation)
+- Manual Exploratory Testing (initial coverage and edge cases)
+
+4. Scope of Testing
+In Scope:
+- Login with valid and invalid credentials
+- Product listing and add-to-cart flow
+- Cart validation
+- High-level checkout verification
+Out of Scope:
+- Performance testing
+- Security testing
+- API testing
+- Accessibility testing
+
+5. Test Approach & Strategy
+A hybrid testing approach is adopted combining manual and automated testing.
+Manual testing is performed initially to understand application behavior and identify edge cases.
+Automation is implemented using Playwright with TypeScript following the Page Object Model to improve maintainability.
+BDD-style test cases are used to improve readability and collaboration.
+
+6. Compatibility Testing Strategy
+Compatibility testing ensures the application behaves consistently across different browsers and
+environments.
+Automation tests will be executed locally and on BrowserStack cloud infrastructure.
+Browsers Covered:
+- Chrome  
+- Firefox  
+- Edge  
+
+7. Test Environment
+- Local execution using Playwright bundled browsers
+- Cloud execution using BrowserStack for cross-browser validation
+
+8. Entry & Exit Criteria
+Entry Criteria:
+- Application URL is accessible
+- Test environment is stable
+- Test data is available
+Exit Criteria:
+- All critical test cases executed
+- No high-severity defects open
+- Test results documented
+
+9. Risks & Mitigation
+Risk: UI changes impacting automation scripts
+Mitigation: Use of stable selectors and Page Object Model
+Risk: Flaky tests due to async behavior
+Mitigation: Playwright auto-waiting and explicit assertions
+
+10. Requirement Traceability Matrix (RTM)
+
+Authentication & Session Management:
+REQ-01: User login with valid credentials → TC_01
+REQ-02: Invalid login error handling → TC_02
+REQ-03: Empty credentials validation → TC_03
+REQ-04: User logout functionality → TC_12
+REQ-05: Session security after logout → TC_13
+
+Product Catalog:
+REQ-07: Products page load and display → TC_04
+REQ-08: Product sorting functionality → TC_05
+REQ-09: Product details visibility → TC_04
+
+Shopping Cart:
+REQ-10: Add products to cart → TC_06
+REQ-11: View cart contents → TC_07
+REQ-12: Remove products from cart → TC_08
+REQ-13: Cart badge updates → TC_06, TC_08
+REQ-14: Empty cart handling → TC_08
+
+Checkout Process:
+REQ-15: Navigate to checkout → TC_09
+REQ-16: Checkout form validation → TC_10
+REQ-17: Complete order placement → TC_11
+REQ-18: Order confirmation display → TC_11
+REQ-19: Cart clearing after order → TC_11
