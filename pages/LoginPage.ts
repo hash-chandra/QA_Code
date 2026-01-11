@@ -12,7 +12,7 @@ export class LoginPage extends BasePage {
         super(page);
 
           this.usernameInput = page.locator('[data-test="username"]');
-          this.passwordInput =  page.locator('[data-test="username"]');
+          this.passwordInput =  page.locator('[data-test="password"]');
           this.loginButton =   page.locator('[data-test="login-button"]');
           this.errroMessage =   page.locator('[data-test="error-button"]');
     }

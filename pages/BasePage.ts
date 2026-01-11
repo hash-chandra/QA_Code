@@ -38,8 +38,8 @@ export class BasePage {
 
 
     async getTextContext(locator: Locator){
-        await locator.waitFor({state: 'visible'});
-        return await locator.textContent() || "";
+        await this.waitForElement(locator, 30000);
+        return await locator.textContent();
     }
 
 }
